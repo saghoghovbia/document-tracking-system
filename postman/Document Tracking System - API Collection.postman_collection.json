@@ -1,0 +1,280 @@
+{
+	"info": {
+		"_postman_id": "e757abb5-8151-4283-8175-4f7850436c2f",
+		"name": "Document Tracking System - API Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27109630"
+	},
+	"item": [
+		{
+			"name": "Activity Type",
+			"item": [
+				{
+					"name": "Get All Activity Type",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/activity-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"activity-types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Activity Type by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/activity-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"activity-types",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Activity Type",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"activityName\": \"REVIEW\",\n  \"activityDesc\": \"Reviewing Docs\",\n  \"createUser\": \"admin\",\n  \"updateUser\": \"admin\",\n  \"dateEffective\": \"2025-08-01T00:00:00\",\n  \"dateExpired\": \"2025-12-31T00:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/activity-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"activity-types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Activity Type by ID",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/activity-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"activity-types",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Container Type",
+			"item": [
+				{
+					"name": "Get All Container Type",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/container-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"container-types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Container Type by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/container-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"container-types",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Container Type",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"typeName\": \"INVOICE\",\n  \"typeDesc\": \"Invoice storage\",\n  \"createUser\": \"admin\",\n  \"updateUser\": \"admin\",\n  \"dateEffective\": \"2025-08-01T00:00:00\",\n  \"dateExpired\": \"2025-12-31T00:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/container-types",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"container-types"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Container Type by ID",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/container-types/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"container-types",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Document Container Activity",
+			"item": [
+				{
+					"name": "Get All Activities",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/container-activity",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"container-activity"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Activity by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/container-activity/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"container-activity",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Activity",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"container\": \"100\",\n  \"activityType\": \"UPLOAD\",\n  \"activityTimestamp\": \"2025-08-05T14:30:00\",\n  \"status\": \"SUCCESS\",\n  \"createUser\": \"admin\",\n  \"updateUser\": \"admin\",\n  \"createDate\": \"2025-08-05T14:30:00\",\n  \"updateDate\": \"2025-08-05T14:30:00\",\n  \"metadata\": \"Some notes or comments\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/container-activity",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"container-activity"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Activity by ID",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/container-activity/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"container-activity",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		}
+	]
+}
