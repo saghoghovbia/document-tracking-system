@@ -1,0 +1,45 @@
+# === Java ===
+*.class
+*.jar
+*.war
+*.ear
+
+# === Logs ===
+*.log
+logs/
+*.tmp
+
+# === Gradle ===
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# === IntelliJ IDEA ===
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# === Eclipse ===
+*.classpath
+*.project
+*.settings/
+
+# === VS Code ===
+.vscode/
+
+# === OS Files ===
+.DS_Store
+Thumbs.db
+
+# === Spring Boot ===
+target/
+.env
+application-dev.yaml
+application-prod.yaml
+application-test.yaml
+*.db
+
+# === Postman Collections ===
+*.postman_environment.json
