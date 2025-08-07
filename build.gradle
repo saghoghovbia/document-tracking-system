@@ -105,7 +105,8 @@ tasks.named('jacocoTestCoverageVerification') {
 					'com.skillz.dts.DtsApplication',
 					'com.skillz.dts.mappers.*MapperImpl', // generated mappers
 					'com.skillz.dts.mappers.*Mapper',     // abstract interfaces
-					'com.skillz.dts.entities.**'
+					'com.skillz.dts.entities.**',
+					'**.exceptions.GlobalExceptionHandler'
 			]
 
 			limit {

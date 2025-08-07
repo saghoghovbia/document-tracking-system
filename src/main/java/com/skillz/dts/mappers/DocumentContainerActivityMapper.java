@@ -41,7 +41,7 @@ public abstract class DocumentContainerActivityMapper {
     }
 
     protected ActivityType getActivityTypeByName(String name) {
-        return activityTypeRepo.findByActivityName(name)
+        return activityTypeRepo.findByActivityNameIgnoreCase(name)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid activity type: " + name));
     }
 }

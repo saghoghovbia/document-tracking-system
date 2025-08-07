@@ -1,9 +1,14 @@
 package com.skillz.dts.handlers;
 
 import com.skillz.dts.dtos.DocumentContainerActivityDto;
+import com.skillz.dts.entities.ActivityType;
+import com.skillz.dts.entities.DocumentContainer;
 import com.skillz.dts.entities.DocumentContainerActivity;
+import com.skillz.dts.exceptions.ResourceNotFoundException;
 import com.skillz.dts.mappers.DocumentContainerActivityMapper;
+import com.skillz.dts.repositories.ActivityTypeRepo;
 import com.skillz.dts.repositories.DocumentContainerActivityRepo;
+import com.skillz.dts.repositories.DocumentContainerRepo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -15,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 public class DocumentContainerActivityHandlerImplTest {
@@ -24,6 +30,12 @@ public class DocumentContainerActivityHandlerImplTest {
 
     @Mock
     private DocumentContainerActivityMapper containerActivityMapper;
+
+    @Mock
+    private ActivityTypeRepo activityTypeRepo;
+
+    @Mock
+    private DocumentContainerRepo documentContainerRepo;
 
     @InjectMocks
     private DocumentContainerActivityHandlerImpl handler;
@@ -77,6 +89,10 @@ public class DocumentContainerActivityHandlerImplTest {
     @Test
     void testSaveContainerActivity_shouldReturnMappedDto() {
         when(containerActivityMapper.toEntity(dto)).thenReturn(entity);
+        when(activityTypeRepo.findByActivityNameIgnoreCase(dto.getActivityType()))
+                .thenReturn(Optional.of(new ActivityType()));
+        when(documentContainerRepo.findById(dto.getContainer()))
+                .thenReturn(Optional.of(new DocumentContainer()));
         when(containerActivityRepo.save(entity)).thenReturn(entity);
         when(containerActivityMapper.toDto(entity)).thenReturn(dto);
 
@@ -84,6 +100,33 @@ public class DocumentContainerActivityHandlerImplTest {
 
         assertEquals(dto.getActivityId(), result.getActivityId());
     }
+
+    @Test
+    void testSaveContainerActivity_shouldThrow_whenActivityTypeNotFound() {
+        when(activityTypeRepo.findByActivityNameIgnoreCase(dto.getActivityType()))
+                .thenReturn(Optional.empty());
+
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class, () -> {
+            handler.saveContainerActivity(dto);
+        });
+
+        assertEquals("Activity Type UPLOAD not found", exception.getMessage());
+    }
+
+    @Test
+    void testSaveContainerActivity_shouldThrow_whenContainerNotFound() {
+        when(activityTypeRepo.findByActivityNameIgnoreCase(dto.getActivityType()))
+                .thenReturn(Optional.of(new ActivityType()));
+        when(documentContainerRepo.findById(dto.getContainer()))
+                .thenReturn(Optional.empty());
+
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class, () -> {
+            handler.saveContainerActivity(dto);
+        });
+
+        assertEquals("Document container not found", exception.getMessage());
+    }
+
 
     @Test
     void testDeleteContainerActivity_shouldDeleteSuccessfully() {

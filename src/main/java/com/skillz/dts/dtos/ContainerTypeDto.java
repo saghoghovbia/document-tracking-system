@@ -28,7 +28,7 @@ public class ContainerTypeDto implements Serializable {
 
     private String updateUserId;
 
-    private LocalDateTime dateEffective;
+    private LocalDateTime dateEffc;
 
-    private LocalDateTime dateExpired;
+    private LocalDateTime dateExp;
 }

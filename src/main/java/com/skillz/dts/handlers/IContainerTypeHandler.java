@@ -8,16 +8,12 @@ public interface IContainerTypeHandler {
 
     List<ContainerTypeDto> getAllContainerTypes();
 
+    ContainerTypeDto getContainerType(String type);
+
     ContainerTypeDto createNewContainerType(ContainerTypeDto dto);
 
     ContainerTypeDto removeContainerType(String type);
 
-    public interface ContainerTypeHandler {
-        List<ContainerTypeDto> getAllContainerTypes();
 
-        ContainerTypeDto createNewContainerType(ContainerTypeDto dto);
-
-        ContainerTypeDto removeContainerType(String type);
-    }
 
 }

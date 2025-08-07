@@ -24,7 +24,15 @@ public class ContainerTypeHandlerImpl implements IContainerTypeHandler  {
     }
 
     @Override
+    public ContainerTypeDto getContainerType(String type){
+        return containerTypeRepo.findById(type)
+                .map(containerTypeMapper :: toDto)
+                .orElse(null);
+    }
+
+    @Override
     public ContainerTypeDto createNewContainerType(ContainerTypeDto dto) {
+        dto.setCreateUserId("admin"); //TODO change this logic to getting it through security context
         ContainerType saved = containerTypeRepo.save(containerTypeMapper.toEntity(dto));
         return containerTypeMapper.toDto(saved);
     }

@@ -4,6 +4,7 @@ import com.skillz.dts.dtos.DocumentContainerDto;
 import com.skillz.dts.entities.DocumentContainer;
 import com.skillz.dts.entities.ContainerType;
 import com.skillz.dts.mappers.DocumentContainerMapperImpl;
+import com.skillz.dts.repositories.ContainerTypeRepo;
 import com.skillz.dts.repositories.DocumentContainerRepo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -20,12 +21,14 @@ class DocumentContainerHandlerImplTest {
     private DocumentContainerRepo repo;
     private DocumentContainerMapperImpl mapper;
     private DocumentContainerHandlerImpl handler;
+    private ContainerTypeRepo typeRepo;
 
     @BeforeEach
     void setup() {
         repo = mock(DocumentContainerRepo.class);
         mapper = mock(DocumentContainerMapperImpl.class);
-        handler = new DocumentContainerHandlerImpl(repo, mapper);
+        typeRepo = mock(ContainerTypeRepo.class);
+        handler = new DocumentContainerHandlerImpl(repo, mapper, typeRepo);
     }
 
     @Test
@@ -85,19 +88,36 @@ class DocumentContainerHandlerImplTest {
 
     @Test
     void testCreateNewContainer_shouldReturnDto() {
-        DocumentContainerDto input = new DocumentContainerDto();
-        input.setCreateUser("admin");
+        // Arrange
+        DocumentContainerDto inputDto = new DocumentContainerDto();
+        inputDto.setCreateUser("admin");
 
-        when(repo.save(any())).thenReturn(new DocumentContainer());
-        when(mapper.toEntity(input)).thenReturn(new DocumentContainer());
-        when(mapper.toDto(any())).thenReturn(input);
+        ContainerType containerType = new ContainerType();
+        containerType.setTypeName("INVOICE");
+        inputDto.setContainerType(containerType);
 
-        DocumentContainerDto result = handler.createNewContainer(input);
+        DocumentContainer mockEntity = new DocumentContainer();
 
-        assertThat(result).isEqualTo(input);
-        verify(repo).save(any());
-        verify(mapper).toDto(any());
+        // Required: mock containerTypeRepo to return a type
+        when(typeRepo.findById("INVOICE")).thenReturn(Optional.of(containerType));
+
+        // Mock mapper and save
+        when(mapper.toEntity(inputDto)).thenReturn(mockEntity);
+        when(repo.save(mockEntity)).thenReturn(mockEntity);
+        when(mapper.toDto(mockEntity)).thenReturn(inputDto);
+
+        // Act
+        DocumentContainerDto result = handler.createNewContainer(inputDto);
+
+        // Assert
+        assertThat(result).isEqualTo(inputDto);
+        verify(typeRepo).findById("INVOICE");
+        verify(mapper).toEntity(inputDto);
+        verify(repo).save(mockEntity);
+        verify(mapper).toDto(mockEntity);
     }
+
+
 
     @Test
     void testGetContainersFromUser_shouldReturnMappedList() {

@@ -22,7 +22,7 @@ public class ActivityType {
     LocalDateTime creationDate;
 
     @Column(name = "create_user_id")
-    String userId;
+    String createUserId;
 
     @Column(name = "update_user_id")
     String updateUser;
@@ -32,4 +32,16 @@ public class ActivityType {
 
     @Column(name = "date_expired")
     LocalDateTime dateExp;
+
+    @PrePersist
+    protected void onCreate() {
+        this.creationDate = LocalDateTime.now();
+//        this.dateUpdated = LocalDateTime.now(); TODO add an update variable later
+    }
+
+//    @PreUpdate
+//    protected void onUpdate() {
+//        this.dateUpdated = LocalDateTime.now(); TODO add an update variable later
+//    }
+
 }

@@ -43,7 +43,6 @@ public class ContainerTypeControllerTest {
     }
 
     @Test
-
     void testCreateContainerType_returnsCreated() throws Exception {
         Mockito.when(handler.createNewContainerType(Mockito.any())).thenReturn(sampleDto);
 
@@ -55,7 +54,27 @@ public class ContainerTypeControllerTest {
     }
 
     @Test
+    void testGetContainerType_shouldReturn200() throws Exception {
+        Mockito.when(handler.getContainerType("PHYSICAL")).thenReturn(sampleDto);
 
+        mockMvc.perform(get("/api/container-types/PHYSICAL"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.typeName").value("PHYSICAL"))
+                .andExpect(jsonPath("$.typeDescription").value("Physical Container"))
+                .andExpect(jsonPath("$.createUserId").value("admin"));
+    }
+
+
+    @Test
+    void testGetContainerType_shouldReturn404() throws Exception {
+        Mockito.when(handler.getContainerType("INVOICE")).thenReturn(null);
+
+        mockMvc.perform(get("/api/container-types/INVOICE"))
+                .andExpect(status().isNotFound())
+                .andExpect(content().string("Container Type not found"));
+    }
+
+    @Test
     void testGetAllContainerTypes_returnsOkWithData() throws Exception {
         Mockito.when(handler.getAllContainerTypes()).thenReturn(List.of(sampleDto));
 
@@ -65,7 +84,6 @@ public class ContainerTypeControllerTest {
     }
 
     @Test
-
     void testRemoveContainerType_returnsOk() throws Exception {
         Mockito.when(handler.removeContainerType("PHYSICAL")).thenReturn(sampleDto);
         ;
@@ -73,4 +91,5 @@ public class ContainerTypeControllerTest {
         mockMvc.perform(delete("/api/container-types/PHYSICAL"))
                 .andExpect(status().isOk());
     }
+
 }

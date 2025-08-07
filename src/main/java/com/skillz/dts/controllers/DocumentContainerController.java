@@ -46,6 +46,24 @@ public class DocumentContainerController {
         return ResponseEntity.ok(handler.getAllContainersByType(type));
     }
 
+    @GetMapping("/{id}")// TODO change endpoint
+    //@RolesAllowed("ADMIN")
+    @Operation(summary = "Get containers created by the currently authenticated user")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Successfully retrieved container"),
+            @ApiResponse(responseCode = "401", description = "Unauthorized"),
+            @ApiResponse(responseCode = "403", description = "Forbidden"),
+            @ApiResponse(responseCode = "404", description = "Container not found")
+
+    })
+    public ResponseEntity<?> getContainersByAuthenticatedUser(@PathVariable Long id) {
+         DocumentContainerDto documentContainer =  handler.getContainerById(id);
+
+         return documentContainer != null
+                 ? ResponseEntity.ok(documentContainer)
+                 : ResponseEntity.status(HttpStatus.NOT_FOUND).body("Container not found");
+    }
+
     @GetMapping("/mine")// TODO change endpoint
     //@RolesAllowed("ADMIN")
     @Operation(summary = "Get containers created by the currently authenticated user")
@@ -82,8 +100,10 @@ public class DocumentContainerController {
             @ApiResponse(responseCode = "403", description = "Forbidden"),
             @ApiResponse(responseCode = "404", description = "Container not found")
     })
-    public ResponseEntity<Void> deleteDocumentContainer(@PathVariable Long id) {//TODO for testing, return something...the object
-        handler.deleteContainer(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<?> deleteDocumentContainer(@PathVariable Long id) {//TODO for testing, return something...the object
+        DocumentContainerDto deletedContainer = handler.deleteContainer(id);
+        return deletedContainer != null
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.status(HttpStatus.NOT_FOUND).body("Container does not exist");
     }
 }

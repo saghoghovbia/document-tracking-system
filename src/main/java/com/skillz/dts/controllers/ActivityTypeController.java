@@ -24,7 +24,7 @@ public class ActivityTypeController {
 
     @Operation(summary = "Get all activity types", description = "Returns a list of activity types")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Found the activity type"),
+            @ApiResponse(responseCode = "200", description = "Found the activity types"),
             @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @GetMapping
@@ -73,14 +73,18 @@ public class ActivityTypeController {
 
     @Operation(summary = "Delete activity type", description = "Removes an existing activity type")
     @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Activity type created"),
+            @ApiResponse(responseCode = "204", description = "Activity type removed"),
             @ApiResponse(responseCode = "400", description = "Validation failed"),
             @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @DeleteMapping(value ="/{name}", produces = MediaType.APPLICATION_JSON_VALUE, headers = "Accept=application/json")
     public ResponseEntity<?> removeActivityType(@PathVariable String name){
         System.out.println("=== CONTROLLER HIT ===");
-        return ResponseEntity.ok(activityTypeHandler.removeActivityType(name));
+        ActivityTypeDto removed = activityTypeHandler.removeActivityType(name);
+        return removed == null ?
+                ResponseEntity.status(HttpStatus.NOT_FOUND).body("Activity type not found: " + name) :
+                ResponseEntity.noContent().build();
+
     }
 
 

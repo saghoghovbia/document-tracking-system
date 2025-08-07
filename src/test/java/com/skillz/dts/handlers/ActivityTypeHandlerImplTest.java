@@ -51,7 +51,7 @@ class ActivityTypeHandlerImplTest {
         ActivityType entity = new ActivityType();
         ActivityTypeDto dto = new ActivityTypeDto();
 
-        when(activityTypeRepo.findByActivityName(name)).thenReturn(Optional.of(entity));
+        when(activityTypeRepo.findByActivityNameIgnoreCase(name)).thenReturn(Optional.of(entity));
         when(activityTypeMapper.toDto(entity)).thenReturn(dto);
 
         Optional<ActivityTypeDto> result = handler.getActivityTypeByName(name);
@@ -62,7 +62,7 @@ class ActivityTypeHandlerImplTest {
 
     @Test
     void getActivityTypeByName_notFound_returnsEmpty() {
-        when(activityTypeRepo.findByActivityName("UNKNOWN")).thenReturn(Optional.empty());
+        when(activityTypeRepo.findByActivityNameIgnoreCase("UNKNOWN")).thenReturn(Optional.empty());
         Optional<ActivityTypeDto> result = handler.getActivityTypeByName("UNKNOWN");
         assertFalse(result.isPresent());
     }
@@ -72,7 +72,7 @@ class ActivityTypeHandlerImplTest {
         ActivityType type = new ActivityType();
         type.setActivityDesc("Test Description");
 
-        when(activityTypeRepo.findByActivityName("REVIEW")).thenReturn(Optional.of(type));
+        when(activityTypeRepo.findByActivityNameIgnoreCase("REVIEW")).thenReturn(Optional.of(type));
 
         String desc = handler.getDescriptionByActivityName("REVIEW");
         assertEquals("Test Description", desc);
@@ -80,7 +80,7 @@ class ActivityTypeHandlerImplTest {
 
     @Test
     void getDescriptionByActivityName_notFound_returnsFallback() {
-        when(activityTypeRepo.findByActivityName("MISSING")).thenReturn(Optional.empty());
+        when(activityTypeRepo.findByActivityNameIgnoreCase("MISSING")).thenReturn(Optional.empty());
         String result = handler.getDescriptionByActivityName("MISSING");
         assertEquals("Description not found", result);
     }
@@ -104,7 +104,7 @@ class ActivityTypeHandlerImplTest {
         ActivityType entity = new ActivityType();
         ActivityTypeDto dto = new ActivityTypeDto();
 
-        when(activityTypeRepo.findByActivityName(name)).thenReturn(Optional.of(entity));
+        when(activityTypeRepo.findByActivityNameIgnoreCase(name)).thenReturn(Optional.of(entity));
         when(activityTypeMapper.toDto(entity)).thenReturn(dto);
         when(activityTypeMapper.toEntity(dto)).thenReturn(entity);
 
@@ -116,7 +116,7 @@ class ActivityTypeHandlerImplTest {
 
     @Test
     void removeActivityType_notFound_returnsNull() {
-        when(activityTypeRepo.findByActivityName("404")).thenReturn(Optional.empty());
+        when(activityTypeRepo.findByActivityNameIgnoreCase("404")).thenReturn(Optional.empty());
         ActivityTypeDto result = handler.removeActivityType("404");
         assertNull(result);
     }

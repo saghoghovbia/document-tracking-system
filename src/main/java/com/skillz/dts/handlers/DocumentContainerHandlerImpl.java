@@ -1,11 +1,15 @@
 package com.skillz.dts.handlers;
 
 import com.skillz.dts.dtos.DocumentContainerDto;
+import com.skillz.dts.entities.ContainerType;
 import com.skillz.dts.entities.DocumentContainer;
 import com.skillz.dts.mappers.DocumentContainerMapperImpl;
+import com.skillz.dts.repositories.ContainerTypeRepo;
 import com.skillz.dts.repositories.DocumentContainerRepo;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,6 +22,7 @@ public class DocumentContainerHandlerImpl implements IDocumentContainerHandler {
 
     private final DocumentContainerRepo documentContainerRepo;
     private final DocumentContainerMapperImpl mapper;
+    private final ContainerTypeRepo containerTypeRepo;
 
     @Override
     public List<DocumentContainerDto> getAllContainers(){
@@ -50,23 +55,30 @@ public class DocumentContainerHandlerImpl implements IDocumentContainerHandler {
 
     @Override
     public DocumentContainerDto createNewContainer(DocumentContainerDto dto){
+
+        ContainerType containerType = containerTypeRepo.findById(dto.getContainerType().getTypeName())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Container type not found: " + dto.getContainerType().getTypeName()));
+
         DocumentContainer entity = mapper.toEntity(dto);
+
+        entity.setContainerType(containerType);
+
         entity.setRecEffDate(LocalDateTime.now());
-
-        String userId = "admin"; //TODO fix and get rid of this
-
-        entity.setCreateUser(userId);
+        entity.setCreateUser("admin");
 
         return mapper.toDto(documentContainerRepo.save(entity));
     }
 
     @Override
     public DocumentContainerDto deleteContainer(Long id){
-        DocumentContainerDto containerDto = getContainerById(id);
-        if(containerDto != null){
-            documentContainerRepo.delete(mapper.toEntity(containerDto));
+        DocumentContainer container = documentContainerRepo.findById(id).orElse(null);
+
+        if(container != null) {
+            documentContainerRepo.delete(container);
         }
-        return containerDto;
+
+        return mapper.toDto(container);
+
     }
 
 }

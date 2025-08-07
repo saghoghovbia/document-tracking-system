@@ -36,6 +36,25 @@ public class ContainerTypeController {
         return ResponseEntity.ok(containerTypeHandler.getAllContainerTypes());
     }
 
+    @Operation( //Operation is for the swagger annotation. The summary and description is the documentation for the annotation
+            summary = "Retrieve all container types",
+            description = "Returns a list of all container types in the system."
+    )
+    @ApiResponses(value = { //ApiResponse(s), like operation is for swagger annotation/documentation. It is specifically for the status codes
+            @ApiResponse(responseCode = "200", description = "Successfully retrieved container types"),
+            @ApiResponse(responseCode = "403", description = "Access denied"),
+            @ApiResponse(responseCode = "404", description = "Container Type not found"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    //@RolesAllowed("ADMIN") //This is for access/permissions.
+    @GetMapping("/{type}")
+    public ResponseEntity<?> getContainerType(@PathVariable String type) {
+        ContainerTypeDto returned = containerTypeHandler.getContainerType(type);
+        return returned == null ?
+                ResponseEntity.status(HttpStatus.NOT_FOUND).body("Container Type not found")
+                : ResponseEntity.ok(returned);
+    }
+
     @Operation(
             summary = "Create a new container type",
             description = "Creates and returns a new container type based on input."

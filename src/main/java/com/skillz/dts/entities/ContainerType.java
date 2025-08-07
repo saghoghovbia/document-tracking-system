@@ -1,9 +1,6 @@
 package com.skillz.dts.entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
@@ -32,9 +29,20 @@ public class ContainerType {
     private String updateUserId;
 
     @Column(name = "date_effective")
-    private LocalDateTime dateEffective;
+    private LocalDateTime dateEffc;
 
     @Column(name = "date_expired")
-    private LocalDateTime dateExpired;
+    private LocalDateTime dateExp;
+
+    @PrePersist
+    protected void onCreate() {
+        this.creationDate = LocalDateTime.now();
+//        this.dateUpdated = LocalDateTime.now(); TODO add an update variable later
+    }
+
+//    @PreUpdate
+//    protected void onUpdate() {
+//        this.dateUpdated = LocalDateTime.now(); TODO add an update variable later
+//    }
 
 }

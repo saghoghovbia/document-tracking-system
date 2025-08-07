@@ -5,7 +5,10 @@ import com.skillz.dts.entities.ActivityType;
 import com.skillz.dts.mappers.ActivityTypeMapperImpl;
 import com.skillz.dts.repositories.ActivityTypeRepo;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,21 +27,26 @@ public class ActivityTypeHandlerImpl implements IActivityType {
 
     @Override
     public Optional<ActivityTypeDto> getActivityTypeByName(String activityName) {
-        return activityTypeRepo.findByActivityName(activityName)
+        return activityTypeRepo.findByActivityNameIgnoreCase(activityName)
                 .map(activityTypeMapper::toDto);  // Assuming your mapper has toDto(ActivityType)
     }
 
     @Override
     public String getDescriptionByActivityName(String activityName) {
-        return activityTypeRepo.findByActivityName(activityName)
+        return activityTypeRepo.findByActivityNameIgnoreCase(activityName)
                 .map(ActivityType::getActivityDesc)
                 .orElse("Description not found");
     }
 
     @Override
     public ActivityTypeDto createNewActivityType(ActivityTypeDto dto){
-        ActivityType typeEntity = activityTypeRepo.save(activityTypeMapper.toEntity(dto));
-        return activityTypeMapper.toDto(typeEntity);
+        dto.setCreateUserId("admin"); //TODO change this logic to getting it through security context
+        try {
+            ActivityType typeEntity = activityTypeRepo.save(activityTypeMapper.toEntity(dto));
+            return activityTypeMapper.toDto(typeEntity);
+        }catch(DataIntegrityViolationException ex){
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Activity type already exists: " + dto.getActivityName());
+        }
     }
 
     @Override

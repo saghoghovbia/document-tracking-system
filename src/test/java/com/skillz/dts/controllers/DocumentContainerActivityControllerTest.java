@@ -85,6 +85,19 @@ public class DocumentContainerActivityControllerTest {
     }
 
     @Test
+    void testGetContainerActivityById_shouldReturn404WhenNotFound() throws Exception {
+        Long id = 1L;
+
+        when(containerActivityHandler.getContainerActivityById(id)).thenReturn(null);
+
+        mockMvc().perform(get("/api/container-activity/{id}", id)
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isNotFound())
+                .andExpect(content().string("Container Activity not found"));
+    }
+
+
+    @Test
     void testCreateNewContainerActivity_shouldReturn201() throws Exception {
         DocumentContainerActivityDto dto = DocumentContainerActivityDto.builder()
                 .activityId(1L)

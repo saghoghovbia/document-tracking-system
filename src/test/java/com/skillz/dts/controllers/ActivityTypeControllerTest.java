@@ -9,9 +9,10 @@ import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-
+import org.springframework.web.server.ResponseStatusException;
 
 
 import java.time.LocalDateTime;
@@ -44,7 +45,7 @@ public class ActivityTypeControllerTest {
         sampleDto.setActivityName("REVIEW");
         sampleDto.setActivityDesc("Review Description");
         sampleDto.setCreationDate(LocalDateTime.now());
-        sampleDto.setUserId("admin");
+        sampleDto.setCreateUserId("admin");
     }
 
 
@@ -58,6 +59,24 @@ public class ActivityTypeControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.activityName").value("REVIEW"));
     }
+
+    @Test
+    void testCreateActivityType_shouldReturn409IfDuplicate() throws Exception {
+        ActivityTypeDto dto = new ActivityTypeDto();
+        dto.setActivityName("REVIEW");
+        dto.setActivityDesc("Duplicate test");
+
+        // Mock the handler to throw the new wrapped error
+        Mockito.when(handler.createNewActivityType(Mockito.any()))
+                .thenThrow(new ResponseStatusException(HttpStatus.CONFLICT, "Activity already exists"));
+
+        mockMvc.perform(post("/api/activity-types")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(dto)))
+                .andExpect(status().isConflict())
+                .andExpect(content().string("Activity already exists"));
+    }
+
 
     @Test
     void testGetAllActivityTypes_shouldReturn200AndJsonArray() throws Exception {
@@ -87,10 +106,20 @@ public class ActivityTypeControllerTest {
     }
 
     @Test
-    void testRemoveActivityType() throws Exception {
+    void testRemoveActivityType_success_shouldReturn204() throws Exception {
         Mockito.when(handler.removeActivityType("REVIEW")).thenReturn(sampleDto);
 
         mockMvc.perform(delete("/api/activity-types/REVIEW"))
-                .andExpect(status().isOk());
+                .andExpect(status().isNoContent());
     }
+
+    @Test
+    void testRemoveActivityType_notFound_shouldReturn404() throws Exception {
+        Mockito.when(handler.removeActivityType("REVIEW")).thenReturn(null);
+
+        mockMvc.perform(delete("/api/activity-types/REVIEW"))
+                .andExpect(status().isNotFound())
+                .andExpect(content().string("Activity type not found: REVIEW"));
+    }
+
 }

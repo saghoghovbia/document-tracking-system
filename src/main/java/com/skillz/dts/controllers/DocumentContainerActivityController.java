@@ -38,8 +38,12 @@ public class DocumentContainerActivityController {
             @ApiResponse(responseCode = "500", description = "Server error while retrieving container activity")
     })
     @GetMapping("/{id}")
-    public ResponseEntity<DocumentContainerActivityDto> getContainerActivityById(@PathVariable Long id){
-        return ResponseEntity.ok(containerActivityHandler.getContainerActivityById(id));
+    public ResponseEntity<?> getContainerActivityById(@PathVariable Long id){
+        DocumentContainerActivityDto containerActivity = containerActivityHandler.getContainerActivityById(id);
+
+        return containerActivity != null
+                ? ResponseEntity.ok(containerActivity)
+                : ResponseEntity.status(HttpStatus.NOT_FOUND).body("Container Activity not found");
     }
 
 

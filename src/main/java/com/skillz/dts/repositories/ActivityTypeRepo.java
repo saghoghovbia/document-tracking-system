@@ -10,7 +10,7 @@ import java.util.Optional;
 @Repository
 public interface ActivityTypeRepo extends JpaRepository <ActivityType, String> {
 
-    Optional<ActivityType> findByActivityName(String name);
+    Optional<ActivityType> findByActivityNameIgnoreCase(String name);
 
     List<ActivityType> findByActivityDescContainingIgnoreCase(String keyword); //TODO Look into this more. Maybe get rid of...maybe
 }

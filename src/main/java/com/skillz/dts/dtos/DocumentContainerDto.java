@@ -17,7 +17,7 @@ public class DocumentContainerDto implements Serializable {
     private Long containerId;
 
     @NotNull(message = "Container must have an associated type")
-    private ContainerType containerType;
+    private ContainerType containerType; //Todo go back and look at this to see if we want to have a type object or just a string
 
 
     private DocumentContainer parent;
